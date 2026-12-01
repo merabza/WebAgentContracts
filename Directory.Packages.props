@@ -4,8 +4,8 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="DatabaseTools.DbTools" Version="1.0.9830.37827" />
-    <PackageVersion Include="ParametersManagement.LibDatabaseParameters" Version="1.0.9830.37861" />
+    <PackageVersion Include="DatabaseTools.DbTools" Version="1.0.9831.30371" />
+    <PackageVersion Include="ParametersManagement.LibDatabaseParameters" Version="1.0.9831.30410" />
     <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.35.0.4138" />
     <PackageVersion Include="OneOf" Version="3.0.271" />
     <PackageVersion Include="SystemTools.ApiContracts" Version="1.0.9830.30861" />
