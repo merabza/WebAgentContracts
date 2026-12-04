@@ -28,6 +28,7 @@ public static class ProjectsApiRoutes
         public const string StopService = StopServicePrefix + "/{projectName}/{environmentName}";
 
         public const string Update = "/update";
+        public const string UpdateHtml = "/updatehtml";
         public const string UpdateService = "/updateservice";
         public const string UpdateSettings = "/updatesettings";
     }
