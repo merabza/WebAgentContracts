@@ -8,6 +8,7 @@ using SystemTools.ApiContracts;
 using SystemTools.SharedKernel;
 using SystemTools.StringMessagesApiContracts;
 using WebAgentContracts.WebAgentProjectsApiContracts.V1.Requests;
+using WebAgentContracts.WebAgentProjectsApiContracts.V1.Responses;
 using WebAgentContracts.WebAgentProjectsApiContracts.V1.Routes;
 
 namespace WebAgentContracts.WebAgentProjectsApiContracts;
@@ -123,6 +124,27 @@ public sealed class ProjectsApiClient : ApiClient
 
         return PostAsync(ProjectsApiRoutes.Projects.ProjectBase + ProjectsApiRoutes.Projects.UpdateHtml, true,
             bodyJsonData, cancellationToken);
+    }
+
+    //Download Html: სერვერი htmlDeployFolder-ის შიგთავსს zip-ავს, გაცვლის ფაილსაცავში ტვირთავს და არქივის სახელს აბრუნებს
+    public Task<Result<HtmlArchiveFileParameters>> DownloadHtml(string projectName, string environmentName,
+        string htmlDeployFolder, string archiveDateMask, string archiveExtension, string uploadTempExtension,
+        CancellationToken cancellationToken = default)
+    {
+        var body = new DownloadHtmlRequest
+        {
+            ProjectName = projectName,
+            EnvironmentName = environmentName,
+            HtmlDeployFolder = htmlDeployFolder,
+            ArchiveDateMask = archiveDateMask,
+            ArchiveExtension = archiveExtension,
+            UploadTempExtension = uploadTempExtension
+        };
+        string bodyJsonData = JsonConvert.SerializeObject(body);
+
+        return PostAsyncReturn<HtmlArchiveFileParameters>(
+            ProjectsApiRoutes.Projects.ProjectBase + ProjectsApiRoutes.Projects.DownloadHtml, true, bodyJsonData,
+            cancellationToken);
     }
 
     public ValueTask<Result> UpdateAppParametersFile(string projectName, string environmentName,
