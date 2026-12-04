@@ -108,6 +108,23 @@ public sealed class ProjectsApiClient : ApiClient
             true, bodyJsonData, cancellationToken);
     }
 
+    public ValueTask<Result> UpdateHtml(string projectName, string environmentName, string htmlDeployFolder,
+        string archiveDateMask, string archiveExtension, CancellationToken cancellationToken = default)
+    {
+        var body = new UpdateHtmlRequest
+        {
+            ProjectName = projectName,
+            EnvironmentName = environmentName,
+            HtmlDeployFolder = htmlDeployFolder,
+            ArchiveDateMask = archiveDateMask,
+            ArchiveExtension = archiveExtension
+        };
+        string bodyJsonData = JsonConvert.SerializeObject(body);
+
+        return PostAsync(ProjectsApiRoutes.Projects.ProjectBase + ProjectsApiRoutes.Projects.UpdateHtml, true,
+            bodyJsonData, cancellationToken);
+    }
+
     public ValueTask<Result> UpdateAppParametersFile(string projectName, string environmentName,
         string appSettingsFileName, string parametersFileDateMask, string parametersFileExtension,
         CancellationToken cancellationToken = default)
