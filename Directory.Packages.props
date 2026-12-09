@@ -6,7 +6,7 @@
   <ItemGroup>
     <PackageVersion Include="DatabaseTools.DbTools" Version="1.0.9832.25843" />
     <PackageVersion Include="ParametersManagement.LibDatabaseParameters" Version="1.0.9832.25885" />
-    <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.35.0.4138" />
+    <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" />
     <PackageVersion Include="OneOf" Version="3.0.271" />
     <PackageVersion Include="SystemTools.ApiContracts" Version="1.0.9832.25741" />
     <PackageVersion Include="SystemTools.StringMessagesApiContracts" Version="1.0.9832.25741" />
