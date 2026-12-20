@@ -63,7 +63,7 @@ public sealed class ProjectsApiClient : ApiClient
             cancellationToken);
     }
 
-    public ValueTask<Result<string>> InstallProgram(string projectName, string environmentName,
+    public Task<Result<ProgramInstallResult>> InstallProgram(string projectName, string environmentName,
         string programArchiveDateMask, string programArchiveExtension, string parametersFileDateMask,
         string parametersFileExtension, string? spaEnvMode, bool forceInstall,
         CancellationToken cancellationToken = default)
@@ -82,14 +82,15 @@ public sealed class ProjectsApiClient : ApiClient
 
         string bodyJsonData = JsonConvert.SerializeObject(body);
 
-        return PostAsyncReturnString(ProjectsApiRoutes.Projects.ProjectBase + ProjectsApiRoutes.Projects.Update, true,
-            bodyJsonData, cancellationToken);
+        return PostAsyncReturn<ProgramInstallResult>(
+            ProjectsApiRoutes.Projects.ProjectBase + ProjectsApiRoutes.Projects.Update, true, bodyJsonData,
+            cancellationToken);
     }
 
-    public ValueTask<Result<string>> InstallService(string projectName, string environmentName, string serviceUserName,
-        string appSettingsFileName, string programArchiveDateMask, string programArchiveExtension,
-        string parametersFileDateMask, string parametersFileExtension, string? serviceDescriptionSignature,
-        string? projectDescription, IReadOnlyCollection<int> portsToOpen, string? spaEnvMode, bool forceInstall,
+    public Task<Result<ProgramInstallResult>> InstallService(string projectName, string environmentName,
+        string serviceUserName, string appSettingsFileName, string programArchiveDateMask,
+        string programArchiveExtension, string parametersFileDateMask, string parametersFileExtension,
+        string? serviceDescriptionSignature, string? projectDescription, IReadOnlyCollection<int> portsToOpen, string? spaEnvMode, bool forceInstall,
         CancellationToken cancellationToken = default)
     {
         var body = new UpdateServiceRequest
@@ -111,8 +112,9 @@ public sealed class ProjectsApiClient : ApiClient
 
         string bodyJsonData = JsonConvert.SerializeObject(body);
 
-        return PostAsyncReturnString(ProjectsApiRoutes.Projects.ProjectBase + ProjectsApiRoutes.Projects.UpdateService,
-            true, bodyJsonData, cancellationToken);
+        return PostAsyncReturn<ProgramInstallResult>(
+            ProjectsApiRoutes.Projects.ProjectBase + ProjectsApiRoutes.Projects.UpdateService, true, bodyJsonData,
+            cancellationToken);
     }
 
     public ValueTask<Result> UpdateHtml(string projectName, string environmentName, string htmlDeployFolder,
