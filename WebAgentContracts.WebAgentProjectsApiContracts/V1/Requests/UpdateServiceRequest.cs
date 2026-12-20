@@ -18,4 +18,11 @@ public sealed class UpdateServiceRequest
     //firewall-ში გასახსნელი პორტები (SupportTools-ის ServerInfo-ს OpenPort); null ან ცარიელი სია ნიშნავს, რომ
     //არაფერი იხსნება
     public List<int>? PortsToOpen { get; set; }
+
+    //პროგრამის არქივის სახელის ნაწილი (ServerInfo-ს SpaEnvMode); null ან ცარიელი ნიშნავს, რომ სახელში არ შედის
+    public string? SpaEnvMode { get; set; }
+
+    //აუცილებელი დაინსტალირება: false-ისას, თუ ბოლო ვერსია უკვე დაინსტალირებულია, ინსტალაცია არ ხდება და ბრუნდება
+    //შეცდომა LatestVersionAlreadyInstalled
+    public bool ForceInstall { get; set; }
 }

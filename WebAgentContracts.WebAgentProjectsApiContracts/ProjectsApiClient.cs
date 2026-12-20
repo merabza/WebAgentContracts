@@ -65,7 +65,8 @@ public sealed class ProjectsApiClient : ApiClient
 
     public ValueTask<Result<string>> InstallProgram(string projectName, string environmentName,
         string programArchiveDateMask, string programArchiveExtension, string parametersFileDateMask,
-        string parametersFileExtension, CancellationToken cancellationToken = default)
+        string parametersFileExtension, string? spaEnvMode, bool forceInstall,
+        CancellationToken cancellationToken = default)
     {
         var body = new ProjectUpdateRequest
         {
@@ -74,7 +75,9 @@ public sealed class ProjectsApiClient : ApiClient
             ProgramArchiveDateMask = programArchiveDateMask,
             ProgramArchiveExtension = programArchiveExtension,
             ParametersFileDateMask = parametersFileDateMask,
-            ParametersFileExtension = parametersFileExtension
+            ParametersFileExtension = parametersFileExtension,
+            SpaEnvMode = spaEnvMode,
+            ForceInstall = forceInstall
         };
 
         string bodyJsonData = JsonConvert.SerializeObject(body);
@@ -86,7 +89,8 @@ public sealed class ProjectsApiClient : ApiClient
     public ValueTask<Result<string>> InstallService(string projectName, string environmentName, string serviceUserName,
         string appSettingsFileName, string programArchiveDateMask, string programArchiveExtension,
         string parametersFileDateMask, string parametersFileExtension, string? serviceDescriptionSignature,
-        string? projectDescription, IReadOnlyCollection<int> portsToOpen, CancellationToken cancellationToken = default)
+        string? projectDescription, IReadOnlyCollection<int> portsToOpen, string? spaEnvMode, bool forceInstall,
+        CancellationToken cancellationToken = default)
     {
         var body = new UpdateServiceRequest
         {
@@ -100,7 +104,9 @@ public sealed class ProjectsApiClient : ApiClient
             ParametersFileExtension = parametersFileExtension,
             ServiceDescriptionSignature = serviceDescriptionSignature,
             ProjectDescription = projectDescription,
-            PortsToOpen = [.. portsToOpen]
+            PortsToOpen = [.. portsToOpen],
+            SpaEnvMode = spaEnvMode,
+            ForceInstall = forceInstall
         };
 
         string bodyJsonData = JsonConvert.SerializeObject(body);
