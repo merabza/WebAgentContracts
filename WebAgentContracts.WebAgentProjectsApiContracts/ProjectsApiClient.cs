@@ -63,6 +63,24 @@ public sealed class ProjectsApiClient : ApiClient
             cancellationToken);
     }
 
+    //საიტის გადართვა დროებით გვერდზე: pageContent გვერდის სრული ტექსტია
+    public ValueTask<Result> TurnOnMaintenancePage(string siteDomain, string pageContent,
+        CancellationToken cancellationToken = default)
+    {
+        var body = new TurnOnMaintenancePageRequest { SiteDomain = siteDomain, PageContent = pageContent };
+        string bodyJsonData = JsonConvert.SerializeObject(body);
+
+        return PostAsync(ProjectsApiRoutes.Projects.ProjectBase + ProjectsApiRoutes.Projects.TurnOnMaintenancePage,
+            true, bodyJsonData, cancellationToken);
+    }
+
+    public ValueTask<Result> TurnOffMaintenancePage(string siteDomain, CancellationToken cancellationToken = default)
+    {
+        return PostAsync(
+            $"{ProjectsApiRoutes.Projects.ProjectBase}{ProjectsApiRoutes.Projects.TurnOffMaintenancePagePrefix}/{siteDomain}",
+            cancellationToken);
+    }
+
     public Task<Result<ProgramInstallResult>> InstallProgram(string projectName, string environmentName,
         string programArchiveDateMask, string programArchiveExtension, string parametersFileDateMask,
         string parametersFileExtension, string? spaEnvMode, bool forceInstall,
