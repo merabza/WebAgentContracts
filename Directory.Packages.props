@@ -4,12 +4,12 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <ItemGroup>
-    <PackageVersion Include="DatabaseTools.DbTools" Version="1.0.9840.39798" />
-    <PackageVersion Include="ParametersManagement.LibDatabaseParameters" Version="1.0.9840.39810" />
+    <PackageVersion Include="DatabaseTools.DbTools" Version="1.0.9854.23531" />
+    <PackageVersion Include="ParametersManagement.LibDatabaseParameters" Version="1.0.9854.23574" />
     <PackageVersion Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" />
     <PackageVersion Include="OneOf" Version="3.0.271" />
-    <PackageVersion Include="SystemTools.ApiContracts" Version="1.0.9839.31113" />
-    <PackageVersion Include="SystemTools.StringMessagesApiContracts" Version="1.0.9839.31113" />
-    <PackageVersion Include="SystemTools.SystemToolsShared" Version="1.0.9839.31113" />
+    <PackageVersion Include="SystemTools.ApiContracts" Version="1.0.9854.23417" />
+    <PackageVersion Include="SystemTools.StringMessagesApiContracts" Version="1.0.9854.23417" />
+    <PackageVersion Include="SystemTools.SystemToolsShared" Version="1.0.9854.23417" />
   </ItemGroup>
 </Project>
