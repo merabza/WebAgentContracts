@@ -128,7 +128,7 @@ public sealed class DatabaseApiClient : ApiClient
         EDatabaseRecoveryModel databaseRecoveryModel, CancellationToken cancellationToken)
     {
         return PostAsync(
-            $"{DatabaseApiRoutes.Database.DatabaseBase}{DatabaseApiRoutes.Database.ChangeDatabaseRecoveryModel}/{databaseName}/{databaseRecoveryModel.ToString()}",
+            $"{DatabaseApiRoutes.Database.DatabaseBase}{DatabaseApiRoutes.Database.ChangeDatabaseRecoveryModelPrefix}/{databaseName}/{databaseRecoveryModel.ToString()}",
             cancellationToken);
     }
 }
