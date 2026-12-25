@@ -108,8 +108,8 @@ public sealed class ProjectsApiClient : ApiClient
     public Task<Result<ProgramInstallResult>> InstallService(string projectName, string environmentName,
         string serviceUserName, string appSettingsFileName, string programArchiveDateMask,
         string programArchiveExtension, string parametersFileDateMask, string parametersFileExtension,
-        string? serviceDescriptionSignature, string? projectDescription, IReadOnlyCollection<int> portsToOpen, string? spaEnvMode, bool forceInstall,
-        CancellationToken cancellationToken = default)
+        string? serviceDescriptionSignature, string? projectDescription, IReadOnlyCollection<int> portsToOpen,
+        string? spaEnvMode, bool forceInstall, CancellationToken cancellationToken = default)
     {
         var body = new UpdateServiceRequest
         {
